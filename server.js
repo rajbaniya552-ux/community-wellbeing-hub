@@ -74,5 +74,12 @@ const server=http.createServer(async(req,res)=>{
   serveFile(req,res);
  } catch(err) { console.error(err.message); if(!res.headersSent) send(res,400,{error:err.message==='Request too large'?'Request too large.': 'Unable to process the request. Please try again.'}); }
 });
-server.listen(PORT,'127.0.0.1',()=>{console.log(`Wellbeing Hub server running at http://127.0.0.1:${PORT}`);console.log(`SQLite database: ${path.join(DB_DIR,'wellbeing.db')}`);if(ADMIN_TOKEN==='change-this-demo-token') console.warn('ADMIN WARNING: Set a private ADMIN_TOKEN environment variable to enable the admin dashboard.');});
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Wellbeing Hub server running on port ${PORT}`);
+  console.log(`SQLite database: ${path.join(DB_DIR, 'wellbeing.db')}`);
+
+  if (ADMIN_TOKEN === 'change-this-demo-token') {
+    console.warn('ADMIN WARNING: Set a private ADMIN_TOKEN environment variable to enable the admin dashboard.');
+  }
+});
 process.on('SIGINT',()=>{db.close();server.close(()=>process.exit(0));});
